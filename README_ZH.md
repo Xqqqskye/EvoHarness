@@ -4,11 +4,11 @@
 
 **电商选品与竞品调研工作台，由可透视、可自进化的 Python Agent Runtime 驱动。**
 
-[![在线演示](https://img.shields.io/badge/在线体验-EvoHarness_Studio-10b981?style=for-the-badge)](https://xqqqskye.github.io/AgentHarness/)
+[![在线演示](https://img.shields.io/badge/在线体验-EvoHarness_Studio-10b981?style=for-the-badge)](https://xqqqskye.github.io/EvoHarness/)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-38bdf8?style=for-the-badge)](https://www.python.org/)
 [![双协议兼容](https://img.shields.io/badge/API-OpenAI_%2F_Anthropic-a78bfa?style=for-the-badge)](#快速启动)
 
-[English](README.md) · [简体中文](README_ZH.md) · [在线交互 Demo（免 API Key）](https://xqqqskye.github.io/AgentHarness/)
+[English](README.md) · [简体中文](README_ZH.md) · [在线交互 Demo（免 API Key）](https://xqqqskye.github.io/EvoHarness/)
 
 </div>
 
@@ -99,7 +99,7 @@ EvoHarness 的定位是一个**精简、透明、可审计的通用 Agentic Harn
 ## 快速启动
 
 ### 1. 免配置在线体验
-直接打开 **[EvoHarness Studio 在线演示](https://xqqqskye.github.io/AgentHarness/)**，无需 API Key 即可体验：
+直接打开 **[EvoHarness Studio 在线演示](https://xqqqskye.github.io/EvoHarness/)**，无需 API Key 即可体验：
 - **选品执行透视**：咖啡机调研、低星差评反馈、记忆驱动的 Listing 三个合成回放剧本；
 - **Skill Evolution & Eval Lab**：查看 `SKILL.md`、版本红绿 Diff、对话 Provenance 溯源、Replay × Rules 矩阵与 Champion 对比；
 - **Benchmarks**：GAIA / HLE 665 题成绩与消融柱状图。
@@ -107,8 +107,8 @@ EvoHarness 的定位是一个**精简、透明、可审计的通用 Agentic Harn
 ### 2. 本地运行
 
 ```bash
-git clone https://github.com/Xqqqskye/AgentHarness.git
-cd AgentHarness
+git clone https://github.com/Xqqqskye/EvoHarness.git
+cd EvoHarness
 python3 -m venv .venv
 # Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt

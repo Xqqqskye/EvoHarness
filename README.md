@@ -4,11 +4,11 @@
 
 **Ecommerce product research and competitive analysis, powered by a transparent and self-evolving Python agent runtime.**
 
-[![Interactive Demo](https://img.shields.io/badge/Live_Demo-EvoHarness_Studio-10b981?style=for-the-badge)](https://xqqqskye.github.io/AgentHarness/)
+[![Interactive Demo](https://img.shields.io/badge/Live_Demo-EvoHarness_Studio-10b981?style=for-the-badge)](https://xqqqskye.github.io/EvoHarness/)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-38bdf8?style=for-the-badge)](https://www.python.org/)
 [![Dual Protocol](https://img.shields.io/badge/API-OpenAI_%2F_Anthropic-a78bfa?style=for-the-badge)](#quick-start)
 
-[English](README.md) · [简体中文](README_ZH.md) · [Interactive Studio Demo (No API Key)](https://xqqqskye.github.io/AgentHarness/)
+[English](README.md) · [简体中文](README_ZH.md) · [Interactive Studio Demo (No API Key)](https://xqqqskye.github.io/EvoHarness/)
 
 </div>
 
@@ -94,7 +94,7 @@ Evaluated using single-trajectory `Pass@1` on **GAIA (165 tasks)** and **HLE (50
 ## Quick Start
 
 ### 1. Try Online (No API Key Required)
-Open **[EvoHarness Studio Live Demo](https://xqqqskye.github.io/AgentHarness/)** to explore:
+Open **[EvoHarness Studio Live Demo](https://xqqqskye.github.io/EvoHarness/)** to explore:
 - **Runtime X-Ray**: Espresso machine research, low-star review feedback, and a Listing based on saved research. The Pages demo uses synthetic replay.
 - **Skill Evolution & Eval Lab**: Inspect `SKILL.md`, version diffs, conversation provenance, Replay × Rules matrix, and Champion promotion.
 - **Benchmarks**: GAIA / HLE results and memory-folding ablation charts.
@@ -102,8 +102,8 @@ Open **[EvoHarness Studio Live Demo](https://xqqqskye.github.io/AgentHarness/)**
 ### 2. Run Locally
 
 ```bash
-git clone https://github.com/Xqqqskye/AgentHarness.git
-cd AgentHarness
+git clone https://github.com/Xqqqskye/EvoHarness.git
+cd EvoHarness
 python3 -m venv .venv
 # Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
