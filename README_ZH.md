@@ -22,31 +22,25 @@
 
 | 业务步骤 | EvoHarness 实现 |
 | --- | --- |
-| 查榜单、读详情、提取差评、保存报告 | `mcp_servers/ecommerce_mcp.py` 的四个 stdio MCP 工具 |
+| 查榜单、全网实时搜索、降噪差评避坑、保存报告 | `mcp_servers/ecommerce_mcp.py` 的六个 stdio MCP 工具（`bocha_search.py` / `marketplace_catalog.py` / `woo_catalog.py`） |
 | 执行选品与文案工作流 | `.evo/skills/` 内的 `product-research` 和 `listing-writer` |
 | 记住价格带和已完成调研 | 操作系统用户级偏好与 `.evo/research/` 项目报告 |
 | 对比三档产品 | 子 Agent 根据提供的商品证据分块分析 |
 | 持续改进选品方法 | 会话折叠、反馈溯源、Skill 版本和 Replay × Rules 评测 |
 
-## 查询真实店铺数据
+## 真实电商数据源与选品看板
 
-从项目根目录运行 `python -m web_server`，打开 [本地工作台](http://127.0.0.1:8765/)。页面上方的 **查询商品** 无需模型 API Key，支持输入 `家用咖啡机` 或英文关键词，以及可选的价格区间（如 `800-1500`）。默认通过 [WooCommerce Store API](https://developer.woocommerce.com/docs/apis/store-api/) 查询美国 [1st-line Equipment](https://www.1st-line.com/) 的公开店铺目录，价格以 USD 计。结果按店内热度排列，商品页和查询时间随结果返回。月销量、退货率和全平台排名不在该接口范围内。
+从项目根目录运行 `python -m web_server`，打开 [本地工作台](http://127.0.0.1:8765/)。查询结果自动渲染为**品类 KPI 汇总条**（样本数、识别价格带、参考均价）+ **双列电商商品卡片**（价格档、自动提炼卖点标签、详细摘要），并支持一键 **「查差评避坑」「AI 深度拆解」「一键 AI 生成选品报告」**。
 
-配置模型 API Key 后，可在 Live 中用对话查询详情、检查公开低星评论和撰写报告。可通过 `EVO_ECOMMERCE_WOO_URL` 指定开放 Store API 的店铺 HTTPS 根网址。`EVO_ECOMMERCE_CATALOG` 也可导入有权使用的 [目录 JSON](web/ecommerce-data.json)，设置时优先于在线店铺。线上静态 Demo 使用合成数据。Live 只加载电商 MCP，计划模式禁止写入报告，项目报告可在新会话召回。
-
-### 淘宝、天猫、京东和拼多多
-
-在项目根目录的本地 `.env` 填写平台凭据后，重启工作台，在 **商品数据源** 下拉框选择对应联盟，也可以在 Live 对话中指定平台。页面显示「待配置」时，表示当前缺少凭据。
-
-| 数据源 | 本地配置 | 销量相关指标 |
+| 数据源 | 本地 `.env` 配置 | 能力说明 |
 | --- | --- | --- |
-| [淘宝联盟](https://pub.alimama.com/) | `EVO_TAOBAO_APP_KEY`、`EVO_TAOBAO_APP_SECRET`、`EVO_TAOBAO_ADZONE_ID`（推广位 PID 的最后一段数字） | 商品近 30 天销量，截至昨日 |
-| [京东联盟](https://union.jd.com/openplatform) | `EVO_JD_APP_KEY`、`EVO_JD_APP_SECRET`，应用需开通 `jd.union.open.goods.query` | 近 30 天引单量 |
-| [拼多多多多进宝](https://jinbao.pinduoduo.com/) | `EVO_PDD_CLIENT_ID`、`EVO_PDD_CLIENT_SECRET`、`EVO_PDD_PID`（完整推广位 ID） | 接口返回的「已拼」等展示文案 |
+| **[博查联网选品（推荐）](https://open.bochaai.com/)** | `EVO_BOCHA_API_KEY`（微信扫码领 1,000 次免费试用） | **覆盖任意中文品类**，实时检索热销榜单、参考价与卖点，并内置优惠券/比价广告降噪的**真实投诉与差评避坑检索**（`web_search` / `search_product_reviews`） |
+| **[淘宝 / 天猫联盟](https://pub.alimama.com/)** | `EVO_TAOBAO_APP_KEY`、`EVO_TAOBAO_APP_SECRET`、`EVO_TAOBAO_ADZONE_ID` | 官方推广商品检索（CNY），返回近 30 天销量与预估到手价 |
+| **[京东联盟](https://union.jd.com/openplatform)** | `EVO_JD_APP_KEY`、`EVO_JD_APP_SECRET` | 官方推广商品检索（CNY），返回近 30 天引单量与券后价 |
+| **[拼多多多多进宝](https://jinbao.pinduoduo.com/)** | `EVO_PDD_CLIENT_ID`、`EVO_PDD_CLIENT_SECRET`、`EVO_PDD_PID` | 官方推广商品检索（CNY），按最低拼团价筛选，保留券面额与销量提示 |
+| **WooCommerce / 本地目录** | `EVO_ECOMMERCE_WOO_URL` 或 `EVO_ECOMMERCE_CATALOG` | 支持公开 WooCommerce 店铺 Store API 或本地导入的商品 JSON 目录 |
 
-两个联盟均查询推广商品，支持人民币价格筛选。商品链接、预估到手价或券后价按平台返回值展示。两个联盟商品接口均未提供竞品评论原文。申请权限请参阅 [淘宝联盟接入说明](https://open.alitrip.com/docs/doc.htm?articleId=118970&docType=1&treeId=713) 和 [京东联盟接入说明](https://jos.jd.com/jdunion)。
-
-多多进宝应用需开通商品搜索权限。价格筛选使用最低拼团价，单买价和券面额单独保留。商品详情使用接口返回的 `goods_sign`；响应没有商品直链时，可通过已开通的推广链接接口取得推广链接。多多进宝商品接口未提供竞品评论原文。若推广位要求关联备案参数，可另外填写 `EVO_PDD_CUSTOM_PARAMETERS`。 [多多进宝官方接入说明](https://funimg.pddpic.com/ddjb/2020-12-04/4f8c0c46-e2c3-40e4-bfee-5ac05ba96607.pdf#page=21)
+线上静态 Demo 使用合成数据，无需 API Key 即可完整体验全部流程；Live 模式自动接入电商 MCP，计划模式禁止写入报告，项目选品报告支持跨品类、跨会话自动召回。
 
 ---
 

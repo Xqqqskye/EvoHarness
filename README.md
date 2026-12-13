@@ -22,21 +22,19 @@
 
 | Stage | EvoHarness component |
 | --- | --- |
-| Ranked catalog, specifications, low-star quotes, Markdown storage | Four stdio tools in `mcp_servers/ecommerce_mcp.py` |
+| Ranked catalog, live web search, pain-point reviews, Markdown storage | Six stdio tools in `mcp_servers/ecommerce_mcp.py` (`bocha_search.py`, `marketplace_catalog.py`, `woo_catalog.py`) |
 | Research and Listing workflow | `product-research` and `listing-writer` in `.evo/skills/` |
 | Recall preferences and completed research | Local user preference file and project reports in `.evo/research/` |
 | Compare price tiers | Isolated analysis sub-agents working from supplied evidence |
 | Preserve progress and improve methods | Session folding, versioned Skill feedback, Replay × Rules and Champion evaluation |
 
-## Live store catalog
+## Live E-Commerce Data Sources
 
-Run `python -m web_server` from the repository root and open the [local Studio](http://127.0.0.1:8765/). The product search form accepts a keyword such as `espresso machine` and an optional price range such as `800-1500`, without a model API key. It reads the public catalog of [1st-line Equipment](https://www.1st-line.com/) via the [WooCommerce Store API](https://developer.woocommerce.com/docs/apis/store-api/). Prices are in USD and results are ordered by store popularity. The API supplies product URLs and public reviews, while marketplace rankings, monthly sales, and return rates are unavailable.
+Run `python -m web_server` from the repository root and open the [local Studio](http://127.0.0.1:8765/). The Studio renders a **category KPI strip** (sample count, detected price band, reference average price) and **two-column product cards** with price tiers, auto-extracted selling-point tags, summaries, and one-click **"Check Negative Reviews"** / **"AI Deep Breakdown"** / **"Generate Full Research Report"** actions.
 
-With a model API key, Live chat can retrieve product details, inspect public low-star reviews, and prepare reports. Set `EVO_ECOMMERCE_WOO_URL` to the HTTPS base URL of another store with a public Store API. `EVO_ECOMMERCE_CATALOG` takes precedence when set to an authorized [catalog JSON file](web/ecommerce-data.json). The hosted static Demo uses synthetic data. Live loads only the ecommerce MCP server, and plan mode disables report writes. Project reports persist across sessions.
-
-For Taobao/Tmall or JD, add the corresponding affiliate application credentials from [`.env.example`](.env.example) to your local `.env` and restart the Studio. Select the platform in the catalog form or specify it in Live chat. Prices are in CNY. Taobao reports 30-day sales through the previous day, and JD reports 30-day attributed orders. The affiliate APIs cover their promotional catalogs and do not supply competitor review text. See the [Taobao Union API](https://developer.alibaba.com/docs/api.htm?apiId=64759) and [JD Union API](https://jos.jd.com/jdunion).
-
-To use Pinduoduo, configure `EVO_PDD_CLIENT_ID`, `EVO_PDD_CLIENT_SECRET`, and `EVO_PDD_PID` with a Duo Duo Jinbao developer application and its promotion placement. Price filtering uses the minimum group price in CNY. Coupon face values and platform sales labels remain separate fields. See the [Duo Duo Jinbao integration guide](https://funimg.pddpic.com/ddjb/2020-12-04/4f8c0c46-e2c3-40e4-bfee-5ac05ba96607.pdf#page=21).
+- **Bocha AI Live Web Search (`platform=bocha`, Recommended for Chinese categories)**: Configure `EVO_BOCHA_API_KEY` in `.env` (free trial quota at [open.bochaai.com](https://open.bochaai.com/)). Supports live search across *any* product category (`search_category_products` / `web_search`), automatically extracts CNY reference prices, price tiers, and selling-point tags, and runs noise-filtered buyer complaint & pitfall retrieval (`search_product_reviews`, filtering out coupon/price-comparison spam and ranking real complaint signals).
+- **Taobao / Tmall / JD / Pinduoduo Official Affiliate APIs**: Add credentials from [`.env.example`](.env.example) (`EVO_TAOBAO_*`, `EVO_JD_*`, `EVO_PDD_*`) to `.env` and restart Studio. Prices are in CNY with official sales / attributed-order metrics.
+- **Public WooCommerce Store API & Local Catalog JSON**: Supports public WooCommerce stores (`EVO_ECOMMERCE_WOO_URL`) or authorized local catalog JSON (`EVO_ECOMMERCE_CATALOG=web/ecommerce-data.json`). The hosted static Demo uses synthetic data so visitors can test every workflow without an API key.
 
 ---
 
